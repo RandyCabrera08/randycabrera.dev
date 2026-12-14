@@ -486,7 +486,7 @@
 <div class="stats-bar glass rv">
   <div class="stats-inner">
     <div><div class="stat-num" data-t="14">0</div><div class="stat-lbl">Repositorios</div></div>
-    <div><div class="stat-num" data-t="8">0</div><div class="stat-lbl">Proyectos</div></div>
+    <div><div class="stat-num" data-t="9">0</div><div class="stat-lbl">Proyectos</div></div>
     <div><div class="stat-num" data-t="27">0</div><div class="stat-lbl">Tecnologías</div></div>
     <div><div class="stat-num" data-t="92">0</div><div class="stat-lbl">Commits (TaskFlow)</div></div>
   </div>
@@ -498,7 +498,7 @@
   <div class="about-grid">
     <div class="about-text rv">
       <p>Soy <strong>Randy Leandro Cabrera</strong>. Empecé a programar por curiosidad —quería saber qué pasaba por debajo de las aplicaciones que usaba a diario— y esa curiosidad terminó decidiendo mi carrera. Hoy estudio <strong>Tecnología en Desarrollo de Software en el ITLA</strong> y trabajo como <strong>Coordinador de Tecnología</strong>, así que lo que aprendo en el aula lo pruebo el mismo mes contra un sistema real y usuarios reales.</p>
-      <p>Lo que de verdad me engancha es el momento en que algo deja de ser una idea y empieza a resolverle el día a alguien. Por eso construí <strong>TaskFlow</strong>, una plataforma self-hosted donde un despacho contable sigue las obligaciones fiscales de varias empresas sin que se le escape ninguna; y por eso en <strong>SIGER</strong> me tocó el frontend en React y la API en Node.js de un sistema de restaurante con roles y autenticación.</p>
+      <p>Lo que de verdad me engancha es el momento en que algo deja de ser una idea y empieza a resolverle el día a alguien. Por eso hice <strong>Control de Cambio</strong>, que jubiló el talonario de papel con el que mi equipo autorizaba los cambios de hospedaje en los congresos; por eso construí <strong>TaskFlow</strong>, una plataforma self-hosted donde un despacho contable sigue las obligaciones fiscales de varias empresas sin que se le escape ninguna; y por eso en <strong>SIGER</strong> me tocó el frontend en React y la API en Node.js de un sistema de restaurante con roles y autenticación.</p>
       <p>Trabajo sobre todo con <strong>C# y .NET</strong> en el backend, <strong>React y TypeScript</strong> en el cliente, y <strong>PostgreSQL, SQL Server y Oracle</strong> en datos. En mi rol de Coordinador de Tecnología también administro bases de datos operativas, armo reportes de gestión en <strong>Excel avanzado</strong> y uso <strong>Python (pandas)</strong> y <strong>Orange</strong> para explorar y analizar datos cuando el reporte lo pide. Últimamente incorporé <strong>agentes de código —Claude Code, Codex y OpenCode—</strong> a mi flujo diario: bien usados aceleran muchísimo, pero sigo revisando cada línea que entra al repositorio.</p>
     </div>
     <div class="about-card glass rv">
@@ -645,6 +645,29 @@ const SKILLS = [
    Para usar un screenshot real en vez del mockup CSS:
    agrega  image: 'ruta/a/imagen.png'  a cualquier proyecto. */
 const PROJECTS = [
+  {
+    id:'controlcambio', init:'CC', color:'#E5484D', badge:'Full-Stack · Privado', badgeC:'#F87171',
+    title:'Control de Cambio — Cambios de Hospedaje en Congresos',
+    url:'repositorio privado', image:'assets/control-cambio.jpg', private:true,
+    desc:'Aplicación web que reemplazó el talonario en papel con el que se autorizaban los cambios de hospedaje durante congresos. Más de 280 controles en tres eventos de 2026.',
+    longDesc:'Durante un congreso, los huéspedes cambian de habitación, de fechas o de acompañante a toda hora, y cada cambio se llenaba a mano en un talonario. Control de Cambio lleva ese formulario a la pantalla: se registra el cambio, un coordinador lo autoriza, el sistema le asigna su número y genera el documento para el hotel. La desarrollé para la empresa donde trabajo como Coordinador de Tecnología, y en 2026 gestionó más de 280 controles en tres congresos, corriendo en un servidor propio dentro de la red del evento.',
+    howItWorks:[
+      'Next.js 16 con App Router: las pantallas se arman en el servidor y toda escritura pasa por una única puerta que valida sesión, rol y datos, y deja registro.',
+      'PostgreSQL 17 con Drizzle ORM: 15 tablas y migraciones versionadas.',
+      'Flujo de estados: borrador → pendiente → autorizado → emitido. Un documento emitido no se edita: se anula y se crea un sustituto.',
+      'El número de folio se asigna al autorizar, dentro de la misma transacción, para que la serie no tenga saltos.',
+      'Cada PDF emitido se guarda con su huella SHA-256; reimprimir devuelve exactamente el mismo archivo.',
+      'Bloqueo optimista e idempotencia: dos personas no se pisan los cambios y un doble clic no duplica documentos.',
+      'Bitácora de auditoría que la propia base de datos impide modificar o borrar.',
+      'Servidor MCP integrado: un agente de IA puede consultar y operar la app con los permisos de la persona que lo conecta.',
+      'Más de 300 pruebas automatizadas con Vitest y Playwright, y despliegue con Docker y Caddy (HTTPS en red local).'
+    ],
+    concepts:['Máquina de estados','Control de acceso por roles','Transacciones y concurrencia','Auditoría inmutable','Generación de PDF','Model Context Protocol (MCP)','Pruebas unitarias, de integración y E2E','Despliegue self-hosted'],
+    demo:'Flujo de un control\n  📝 Borrador    → se llena como el papel\n  ⏳ Pendiente   → espera al coordinador\n  ✅ Autorizado  → recibe su folio\n  📄 Emitido     → PDF para el hotel\n\nAntes → Doble     · Ana + Luis\nAhora → Sencilla  · Ana\n\nRoles → Operador · Coordinador · Finanzas · Lectura · Admin',
+    tags:['Next.js 16','TypeScript','PostgreSQL','Drizzle ORM','MCP','Auth.js v5','Tailwind v4','Docker','Vitest','Playwright'],
+    link:'',
+    commits:78, cat:'fullstack', cls:'span2',
+  },
   {
     id:'taskflow', init:'TF', color:'#38BDF8', badge:'Full-Stack · Privado', badgeC:'#38BDF8',
     title:'TaskFlow — Gestión de Tareas y Obligaciones',

@@ -21,4 +21,5 @@ Procesadas localmente: recorte a 900×600, compresión JPEG progresiva (calidad 
 eliminación de metadatos — de 2.8 MB a 484 KB en total.
 
 Recursos propios (creados para este sitio, sin restricciones):
-`assets/avatar.svg`, `assets/favicon.svg`, `assets/og.jpg`.
+`assets/avatar.svg`, `assets/favicon.svg`, `assets/og.jpg` y `assets/control-cambio.jpg`
+(ilustración con datos inventados).
